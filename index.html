@@ -110,6 +110,9 @@ button.slot:hover{border-color:var(--blue)}
 .fiche h4{font:700 20px/1 var(--titre);text-transform:uppercase;letter-spacing:.03em;margin:4px 0 10px}
 .faits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 18px;font-size:15px}
 .faits dt{color:var(--mut)}.faits dd{margin:0}
+.faits a{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
+.actu .lk{display:inline-block;margin-top:10px;color:var(--blue);font-weight:600;font-size:14px}
+.btnlien{display:inline-flex;align-items:center;min-height:46px;background:var(--blue);color:#fff;border-radius:6px;padding:0 18px;font-weight:600;margin:0 10px 12px 0}
 .eps{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin-bottom:18px}
 .eps .pod{flex-direction:row!important;align-items:center!important;padding:10px!important;background:var(--panel2)}
 .eps .pod .couv{width:64px!important;aspect-ratio:1!important;border-radius:4px!important;font-size:18px!important}
@@ -258,6 +261,7 @@ button.slot:hover{border-color:var(--blue)}
   .trio{grid-template-columns:1fr 1fr 1.4fr}.trio .champ:last-child{grid-column:auto}
   .ems{grid-template-columns:repeat(2,1fr)}
 }
+.plusl{margin:2px 0 0!important;text-align:left}
 .lib{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
 .lib button{border:1px solid var(--b-line);background:#edf1f5;border-radius:6px;padding:5px 11px;font-size:14px;min-height:36px}
 .lib button[aria-pressed=true]{background:var(--b-txt);color:#fff;border-color:var(--b-txt)}
@@ -436,6 +440,14 @@ button.slot:hover{border-color:var(--blue)}
             <label class="champ">Rubrique<select id="fa-rub"><option>Concerts</option><option>Jeux</option><option>Culture</option><option>La radio</option></select></label>
             <label class="champ">Texte<textarea id="fa-texte" rows="6" maxlength="2000"></textarea></label>
             <p class="err" id="fa-e" hidden>Il faut au moins un titre.</p>
+            <button type="button" class="lien plusl" id="fa-lien-plus">+ Ajouter un lien</button>
+            <div id="fa-lien-bloc" hidden>
+              <label class="champ">Adresse du lien<input type="url" id="fa-lien" inputmode="url" placeholder="https://…" maxlength="300" autocomplete="off"></label>
+              <label class="champ">Texte du bouton<input type="text" id="fa-lien-txt" maxlength="30" placeholder="En savoir plus" autocomplete="off"></label>
+              <div class="lib" id="fa-lib-lien" role="group" aria-label="Textes de bouton habituels"></div>
+              <p class="err" id="fa-e-lien" hidden style="margin:0 0 10px">Ce lien ne ressemble pas à une adresse de site.</p>
+              <button type="button" class="petit" id="fa-lien-moins">Retirer le lien</button>
+            </div>
           </fieldset>
           <fieldset class="etape">
             <legend><i>2</i>L'image</legend>
@@ -488,6 +500,12 @@ button.slot:hover{border-color:var(--blue)}
             <div class="choix">
               <label><input type="radio" name="fm-type" value="interne" checked>Émission de la radio</label>
               <label><input type="radio" name="fm-type" value="externe">Émission venue d'ailleurs</label>
+            </div>
+            <button type="button" class="lien plusl" id="fm-lien-plus" style="margin-top:10px!important">+ Ajouter un lien</button>
+            <div id="fm-lien-bloc" hidden style="margin-top:12px">
+              <label class="champ">Lien de l'émission<input type="url" id="fm-lien" inputmode="url" placeholder="https://…" maxlength="300" autocomplete="off"></label>
+              <p class="err" id="fm-e-lien" hidden style="margin:0 0 10px">Ce lien ne ressemble pas à une adresse de site.</p>
+              <button type="button" class="petit" id="fm-lien-moins">Retirer le lien</button>
             </div>
             <p class="err" id="fm-e" hidden>Il faut un nom.</p>
           </fieldset>
@@ -553,7 +571,7 @@ var emissions = [
   { id: "lr", nom: "La Ruche", code: "LR", c: 4, creneaux: [{ j: 0, h: "20:00", f: "21:00" }, { j: 4, h: "15:00", f: "16:00" }] },
   { id: "sf", nom: "Studio Funk", code: "SF", c: 5, creneaux: [{ j: 1, h: "13:00", f: "14:00" }, { j: 4, h: "21:00", f: "22:00" }] }
 ];
-emissions.forEach(function (e) { e.type = e.type || "interne"; e.style = e.style || ""; e.accroche = e.accroche || ""; e.resume = e.resume || EX; e.anim = e.anim || ""; e.image = e.image || null; });
+emissions.forEach(function (e) { e.type = e.type || "interne"; e.style = e.style || ""; e.accroche = e.accroche || ""; e.resume = e.resume || EX; e.anim = e.anim || ""; e.lien = e.lien || ""; e.image = e.image || null; });
 var podcasts = [
   { id: 1, em: "b2m", titre: "Travel Light", s: "14", e: "11", date: ilYa(1), duree: 58, texte: "Une heure de sons légers pour finir la semaine.", image: null, etat: "ligne", fichier: { nom: "B2MS14E11_TravelLight.mp3", taille: 83000000 } },
   { id: 2, em: "jc", titre: "Les grands saxophonistes", s: "", e: "", date: ilYa(3), duree: 61, texte: "Un tour d'horizon en dix morceaux.", image: null, etat: "ligne", fichier: { nom: "jazzchorus.mp3", taille: 87000000 } },
@@ -566,7 +584,7 @@ var podcasts = [
 ];
 var actus = [
   { id: 20, titre: "Gagne tes places pour le concert du mois", rub: "Jeux", texte: "Deux places à gagner cette semaine.\n\nPour jouer, écoute l'antenne à 17 h et appelle le standard dès le signal.", image: null, date: ilYa(0), une: true, etat: "ligne" },
-  { id: 21, titre: "Festival d'été : les premiers noms", rub: "Concerts", texte: "Le début de la programmation de l'été prochain vient de tomber.", image: null, date: ilYa(2), une: false, etat: "ligne" },
+  { id: 21, titre: "Festival d'été : les premiers noms", rub: "Concerts", texte: "Le début de la programmation de l'été prochain vient de tomber.", lien: "https://example.com/", lienTxt: "Voir le programme", image: null, date: ilYa(2), une: false, etat: "ligne" },
   { id: 22, titre: "La nouvelle saison du théâtre", rub: "Culture", texte: "Ce qui vous attend cette année sur scène.", image: null, date: ilYa(5), une: false, etat: "ligne" },
   { id: 23, titre: "La sélection de la semaine", rub: "La radio", texte: "Les nouveautés qui tournent à l'antenne.", image: null, date: ilYa(6), une: false, etat: "ligne" }
 ];
@@ -587,9 +605,16 @@ function cartePod(p, actif) {
     '" data-pod="' + p.id + '" aria-label="' + (actif ? "Mettre en pause " : "Écouter ") + esc(p.titre) + '"></button></article>';
 }
 function imgActu(a) { return a.image ? '<span class="img"><img src="' + a.image + '" alt=""></span>' : '<span class="img c' + (RUBC[a.rub] || 1) + '" aria-hidden="true">' + esc(a.rub) + "</span>"; }
+// Rend une adresse propre (https ajouté si besoin). "" si vide, null si ce n'est pas une adresse de site.
+function lienPropre(u) {
+  u = String(u || "").trim(); if (!u) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  try { var x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") && x.hostname.indexOf(".") > 0 ? x.href : null; } catch (e) { return null; }
+}
+function boutonLien(u, t) { var l = lienPropre(u); return l ? '<a class="btnlien" href="' + esc(l) + '" target="_blank" rel="noopener noreferrer">' + esc(t || "En savoir plus") + " ↗</a>" : ""; }
 function carteActu(a) {
   return '<button type="button" class="actu' + (a.une ? " une" : "") + '" data-actu="' + a.id + '">' + imgActu(a) + '<span class="c"><small>' + esc(a.rub) + " · " + jour(a.date) +
-    "</small><b>" + esc(a.titre || "Titre de l'actu") + '</b><span class="r">' + esc(a.texte) + "</span></span></button>";
+    "</small><b>" + esc(a.titre || "Titre de l'actu") + '</b><span class="r">' + esc(a.texte) + "</span>" + (lienPropre(a.lien) ? '<span class="lk">' + esc(a.lienTxt || "En savoir plus") + " ↗</span>" : "") + "</span></button>";
 }
 
 // ---------- Le site ----------
@@ -634,7 +659,7 @@ function montreFicheEm(id) {
   ficheEm = id;
   $("#fiche").innerHTML = imgEm(e) + '<div class="c"><small>' + (e.type === "externe" ? "Émission invitée" : "Émission de la radio") + (e.style ? " · " + esc(e.style) : "") +
     '</small><h3 id="fiche-titre">' + esc(e.nom) + "</h3>" + (e.accroche ? '<p class="acc">' + esc(e.accroche) + "</p>" : "") + (e.resume ? "<p>" + esc(e.resume) + "</p>" : "") +
-    '<dl class="faits">' + fait("Diffusion", esc(d.join(", "))) + fait("Rediffusion", esc(r.join(", "))) + fait("Animée par", esc(e.anim)) + "</dl>" +
+    '<dl class="faits">' + fait("Diffusion", esc(d.join(", "))) + fait("Rediffusion", esc(r.join(", "))) + fait("Animée par", esc(e.anim)) + fait("Lien", lienPropre(e.lien) ? '<a href="' + esc(lienPropre(e.lien)) + '" target="_blank" rel="noopener noreferrer">' + esc(new URL(lienPropre(e.lien)).hostname.replace(/^www\./, "")) + " ↗</a>" : "") + "</dl>" +
     (eps.length ? '<h4>Derniers épisodes</h4><div class="pods eps">' + eps.map(function (p) { return cartePod(p, joue && source === p.id); }).join("") + "</div>" : "") +
     '<button type="button" id="fermer">Fermer</button></div>';
   $("#voile").hidden = false;
@@ -679,7 +704,7 @@ $("#jouer-mini").addEventListener("click", function () { joue = !joue; rendSite(
 $("#liste-actus").addEventListener("click", function (e) {
   var b = e.target.closest("[data-actu]"); if (!b) return;
   var a = actus.filter(function (x) { return x.id === +b.dataset.actu; })[0];
-  $("#fiche").innerHTML = imgActu(a) + '<div class="c"><small>' + esc(a.rub) + " · " + jour(a.date) + '</small><h3 id="fiche-titre">' + esc(a.titre) + "</h3><p>" + esc(a.texte) + '</p><button type="button" id="fermer">Fermer</button></div>';
+  $("#fiche").innerHTML = imgActu(a) + '<div class="c"><small>' + esc(a.rub) + " · " + jour(a.date) + '</small><h3 id="fiche-titre">' + esc(a.titre) + "</h3><p>" + esc(a.texte) + "</p>" + boutonLien(a.lien, a.lienTxt) + '<button type="button" id="fermer">Fermer</button></div>';
   ficheEm = null; $("#voile").hidden = false; $("#fermer").focus();
 });
 $("#voile").addEventListener("click", function (e) { if (e.target.id === "voile" || e.target.id === "fermer") { $("#voile").hidden = true; ficheEm = null; } });
@@ -868,18 +893,34 @@ function ouvrirActu(a) {
   fa = a ? { id: a.id, image: a.image, date: a.date } : { id: null, image: null, date: iso(new Date()) };
   $("#fa-h").textContent = a ? "Modifier l'actu" : "Nouvelle actu";
   $("#fa-titre").value = a ? a.titre : ""; $("#fa-rub").value = a ? a.rub : "Concerts"; $("#fa-texte").value = a ? a.texte : ""; $("#fa-une").checked = a ? a.une : false;
+  $("#fa-lien").value = a ? a.lien || "" : ""; $("#fa-lien-txt").value = a ? a.lienTxt || "" : "";
   $("#fa-img").value = ""; $("#fa-img-note").textContent = "Elle sera recadrée et allégée toute seule.";
   reglerQuand("fa", a ? a.etat : "ligne", a ? a.quand : "");
   $$("#fa .err").forEach(function (x) { x.hidden = true; });
-  apercuActu(); ecran("actu");
+  blocLien("fa", !!(a && a.lien)); rendLibLien(); apercuActu(); ecran("actu");
 }
-function lireActu() { return { id: fa.id, titre: $("#fa-titre").value.trim(), rub: $("#fa-rub").value, texte: $("#fa-texte").value.trim(), image: fa.image, date: fa.date, une: $("#fa-une").checked }; }
+var LIENS = ["Billetterie", "Voir le programme", "Participer au jeu", "En savoir plus"];
+// Le lien est facultatif : ses champs restent repliés tant qu'on ne touche pas « Ajouter un lien ».
+function blocLien(pre, ouvert) { $("#" + pre + "-lien-bloc").hidden = !ouvert; $("#" + pre + "-lien-plus").hidden = ouvert; }
+$("#fa-lien-plus").addEventListener("click", function () { blocLien("fa", true); $("#fa-lien").focus(); });
+$("#fa-lien-moins").addEventListener("click", function () { $("#fa-lien").value = ""; $("#fa-lien-txt").value = ""; $("#fa-e-lien").hidden = true; blocLien("fa", false); rendLibLien(); apercuActu(); });
+$("#fm-lien-plus").addEventListener("click", function () { blocLien("fm", true); $("#fm-lien").focus(); });
+$("#fm-lien-moins").addEventListener("click", function () { $("#fm-lien").value = ""; $("#fm-e-lien").hidden = true; blocLien("fm", false); });
+function rendLibLien() {
+  var v = $("#fa-lien-txt").value.trim();
+  $("#fa-lib-lien").innerHTML = LIENS.map(function (t) { return '<button type="button" data-lien="1" aria-pressed="' + (t === v) + '">' + esc(t) + "</button>"; }).join("");
+}
+function lireActu() { return { id: fa.id, titre: $("#fa-titre").value.trim(), rub: $("#fa-rub").value, texte: $("#fa-texte").value.trim(), image: fa.image, date: fa.date, une: $("#fa-une").checked, lien: $("#fa-lien").value.trim(), lienTxt: $("#fa-lien-txt").value.trim() }; }
 function apercuActu() {
-  var a = lireActu(); if (a.titre) $("#fa-e").hidden = true;
+  var a = lireActu(); if (a.titre) $("#fa-e").hidden = true; if (lienPropre(a.lien) !== null) $("#fa-e-lien").hidden = true;
   $("#fa-couv").outerHTML = a.image ? '<span id="fa-couv" class="couv large169"><img src="' + a.image + '" alt=""></span>' : '<span id="fa-couv" class="couv large169 c' + (RUBC[a.rub] || 1) + '" aria-hidden="true">' + esc(a.rub) + "</span>";
   a.une = false; $("#fa-apercu").innerHTML = carteActu(a).replace("<button", "<div").replace("</button>", "</div>");
 }
-$("#fa").addEventListener("input", apercuActu);
+$("#fa").addEventListener("input", function () { rendLibLien(); apercuActu(); });
+$("#fa").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-lien]"); if (!b) return;
+  var c = $("#fa-lien-txt"); c.value = c.value.trim() === b.textContent ? "" : b.textContent; rendLibLien(); apercuActu();
+});
 $("#fa-img").addEventListener("change", function () {
   var f = this.files[0]; if (!f) return;
   preparerImage(f, 1200, 675, function (d, o) {
@@ -888,8 +929,10 @@ $("#fa-img").addEventListener("change", function () {
   });
 });
 function enregActu(etat) {
-  var a = lireActu(), bon = !!a.titre;
-  $("#fa-e").hidden = bon; $("#fa-e-tard").hidden = true;
+  var a = lireActu(), bon = !!a.titre, l = lienPropre(a.lien);
+  $("#fa-e").hidden = bon; $("#fa-e-tard").hidden = true; $("#fa-e-lien").hidden = l !== null;
+  if (l === null) bon = false; else a.lien = l;
+  if (a.lien && a.lienTxt && LIENS.indexOf(a.lienTxt) < 0) LIENS.push(a.lienTxt);
   if (etat !== "brouillon" && quand("fa-quand") === "tard") { etat = "programme"; a.quand = $("#fa-tard-date").value; if (!a.quand) { $("#fa-e-tard").hidden = false; bon = false; } }
   if (!bon) { var er = $$("#fa .err").filter(function (x) { return !x.hidden; })[0]; if (er) er.closest("fieldset").scrollIntoView({ block: "center" }); return; }
   a.etat = etat;
@@ -927,12 +970,12 @@ function ouvrirEmission(e) {
          : { id: null, code: "", image: null, creneaux: [{ j: aujourdhui(), h: "20:00", f: "21:00", r: false }] };
   $("#fm-h").textContent = e ? "Modifier l'émission" : "Nouvelle émission";
   $("#fm-nom").value = e ? e.nom : ""; $("#fm-accroche").value = e ? e.accroche : ""; $("#fm-resume").value = e ? e.resume : "";
-  $("#fm-style").value = e ? e.style : ""; $("#fm-anim").value = e ? e.anim : "";
+  $("#fm-style").value = e ? e.style : ""; $("#fm-anim").value = e ? e.anim : ""; $("#fm-lien").value = e ? e.lien || "" : ""; $("#fm-e-lien").hidden = true;
   $$('input[name="fm-type"]').forEach(function (r) { r.checked = r.value === (e ? e.type : "interne"); });
   $("#fm-teintes").innerHTML = [1, 2, 3, 4, 5, 6].map(function (c) { return '<label><input class="cache" type="radio" name="fm-c" value="' + c + '"' + (c === (e ? e.c : 5) ? " checked" : "") + '><span class="c' + c + '"></span><span class="cache">Couleur ' + c + "</span></label>"; }).join("");
   $("#fm-img").value = ""; $("#fm-img-note").textContent = fm.image ? "Photo choisie." : "Sans photo, c'est la couleur qui sert de pochette.";
   $("#fm-e").hidden = true;
-  rendCren(); rendLib(); apercuEm(); ecran("emission");
+  blocLien("fm", !!(e && e.lien)); rendCren(); rendLib(); apercuEm(); ecran("emission");
 }
 function rendCren() {
   $("#fm-creneaux").innerHTML = fm.creneaux.map(function (c, i) {
@@ -945,7 +988,7 @@ function lireCren() { fm.creneaux = $$("#fm-creneaux .cren").map(function (d) { 
 function lireEm() {
   lireCren(); var nom = $("#fm-nom").value.trim();
   return { id: fm.id, nom: nom, code: fm.code || nom.split(/\s+/).map(function (m) { return m[0] || ""; }).join("").toUpperCase().slice(0, 3), c: +quand("fm-c"), type: quand("fm-type"),
-    style: $("#fm-style").value.trim(), accroche: $("#fm-accroche").value.trim(), resume: $("#fm-resume").value.trim(), anim: $("#fm-anim").value.trim(), image: fm.image, creneaux: fm.creneaux };
+    style: $("#fm-style").value.trim(), accroche: $("#fm-accroche").value.trim(), resume: $("#fm-resume").value.trim(), anim: $("#fm-anim").value.trim(), lien: $("#fm-lien").value.trim(), image: fm.image, creneaux: fm.creneaux };
 }
 function apercuEm() {
   var e = lireEm(), nom = e.nom || "Nom de l'émission"; if (e.nom) $("#fm-e").hidden = true;
@@ -983,8 +1026,9 @@ $("#fm-img").addEventListener("change", function () {
   });
 });
 $("#fm").addEventListener("submit", function (ev) {
-  ev.preventDefault(); var e = lireEm(); $("#fm-e").hidden = !!e.nom;
-  if (!e.nom) { $("#fm-e").closest("fieldset").scrollIntoView({ block: "center" }); return; }
+  ev.preventDefault(); var e = lireEm(), l = lienPropre(e.lien); $("#fm-e").hidden = !!e.nom; $("#fm-e-lien").hidden = l !== null;
+  if (!e.nom || l === null) { $("#fm-e").closest("fieldset").scrollIntoView({ block: "center" }); return; }
+  e.lien = l;
   e.creneaux = e.creneaux.filter(function (c) { return c.h && c.f; });
   if (e.style && LIB.style.indexOf(e.style) < 0) LIB.style.push(e.style);
   if (e.anim && LIB.anim.indexOf(e.anim) < 0) LIB.anim.push(e.anim);
