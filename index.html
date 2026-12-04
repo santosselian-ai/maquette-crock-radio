@@ -27,7 +27,7 @@ button{background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
 body.b :focus-visible{outline-color:var(--b-blue)}
 .large{max-width:1120px;margin:0 auto;padding:0 16px}
-.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cache{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* barre de la démonstration */
 .demo{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid #2a2a2a;color:#fff}
@@ -96,6 +96,25 @@ body.b :focus-visible{outline-color:var(--b-blue)}
 .actu b{display:block;margin:8px 0 4px;font:600 18px/1.25 var(--texte)}
 .actu span.r{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:14.5px}
 
+.grille{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.grille h3{font:600 13px/1 var(--texte);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.slot{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:6px;min-height:52px;color:var(--txt)}
+.slot time{flex:none;width:108px;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.slot span{font-weight:600;min-width:0;line-height:1.25}
+.slot .re{font-style:normal;font-weight:400;color:var(--mut);font-size:13px;white-space:nowrap}
+.slot em{margin-left:auto;font:600 11px/1 var(--texte);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--live);white-space:nowrap}
+.slot.now{background:var(--panel2);box-shadow:inset 3px 0 0 var(--blue)}
+button.slot:hover{border-color:var(--blue)}
+.creux{color:var(--mut);font-size:14.5px;margin:0 0 6px;padding:12px 14px;border:1px dashed var(--line);border-radius:6px}
+.fiche .acc{font-weight:600;color:var(--txt);font-size:18px;margin-bottom:10px}
+.fiche h4{font:700 20px/1 var(--titre);text-transform:uppercase;letter-spacing:.03em;margin:4px 0 10px}
+.faits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 18px;font-size:15px}
+.faits dt{color:var(--mut)}.faits dd{margin:0}
+.eps{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin-bottom:18px}
+.eps .pod{flex-direction:row!important;align-items:center!important;padding:10px!important;background:var(--panel2)}
+.eps .pod .couv{width:64px!important;aspect-ratio:1!important;border-radius:4px!important;font-size:18px!important}
+.eps .pod .t{padding:0!important}.eps .pod p{display:none!important}.eps .pod .rond{position:static!important}
+@media(min-width:900px){.grille{grid-template-columns:repeat(3,1fr);gap:16px}}
 .pied{margin-top:36px;border-top:1px solid var(--line);padding:20px 0;color:var(--mut);font-size:13.5px}
 .bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(16,24,33,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .mini{display:flex;align-items:center;gap:12px;padding:8px 16px;max-width:1120px;margin:0 auto}
@@ -117,7 +136,7 @@ body.b :focus-visible{outline-color:var(--b-blue)}
 .fiche small{font:600 12px/1 var(--texte);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
 .fiche h3{font:700 30px/1.05 var(--titre);text-transform:uppercase;margin:10px 0 12px}
 .fiche p{white-space:pre-line;color:#cfd8e0;margin:0 0 16px}
-.fiche button{border:1px solid var(--line);border-radius:6px;padding:10px 18px;font-weight:600}
+#fermer{border:1px solid var(--line);border-radius:6px;padding:10px 18px;font-weight:600}
 
 @media(min-width:900px){
   #site{padding-bottom:84px}
@@ -225,7 +244,7 @@ body.b :focus-visible{outline-color:var(--b-blue)}
 .em .couv{width:56px;font-size:17px}
 .em b{display:block;font-weight:600}.em small{color:var(--b-mut)}
 .teintes{display:flex;gap:8px;margin-top:6px}
-.teintes label{cursor:pointer}
+.teintes label{cursor:pointer;position:relative}
 .teintes span{display:block;width:40px;height:40px;border-radius:4px;border:3px solid transparent}
 .teintes input:checked+span{border-color:var(--b-txt)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#14202c;color:#fff;border-radius:5px;padding:12px 18px;font-weight:500;max-width:calc(100vw - 32px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
@@ -239,6 +258,21 @@ body.b :focus-visible{outline-color:var(--b-blue)}
   .trio{grid-template-columns:1fr 1fr 1.4fr}.trio .champ:last-child{grid-column:auto}
   .ems{grid-template-columns:repeat(2,1fr)}
 }
+.lib{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.lib button{border:1px solid var(--b-line);background:#edf1f5;border-radius:6px;padding:5px 11px;font-size:14px;min-height:36px}
+.lib button[aria-pressed=true]{background:var(--b-txt);color:#fff;border-color:var(--b-txt)}
+.em .n{min-width:0;flex:1}.em small{display:block}
+.cren{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;border:1px solid var(--b-line);border-radius:5px;padding:12px 12px 6px;margin-bottom:10px}
+.cren .champ:first-child{grid-column:1/-1}
+.crbas{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 10px}
+.minif{margin-bottom:12px}
+.minif .img{display:grid;place-items:center;aspect-ratio:16/9;border-radius:5px;overflow:hidden;font:700 34px/1 var(--titre);color:rgba(255,255,255,.9)}
+.minif .img img{width:100%;height:100%;object-fit:cover;display:block}
+.minif b{display:block;font:700 26px/1.05 var(--titre);text-transform:uppercase;margin-top:10px}
+.minif span{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.sombre .slot time{width:132px}
+@media(min-width:900px){.cren{grid-template-columns:1.3fr 1fr 1fr auto;align-items:end}.cren .champ:first-child{grid-column:auto}.crbas{grid-column:auto;margin-bottom:12px}.duo{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -259,7 +293,7 @@ body.b :focus-visible{outline-color:var(--b-blue)}
   <header class="tete">
     <div class="large">
       <a class="marque" href="#direct">Crock <b>Radio</b><small>89.5 FM</small></a>
-      <nav class="menu" aria-label="Menu"><a href="#direct">Le direct</a><a href="#podcasts">Podcasts</a><a href="#actus">Actualités</a></nav>
+      <nav class="menu" aria-label="Menu"><a href="#direct">Le direct</a><a href="#grille">La grille</a><a href="#podcasts">Podcasts</a><a href="#actus">Actualités</a></nav>
     </div>
   </header>
   <main>
@@ -275,6 +309,11 @@ body.b :focus-visible{outline-color:var(--b-blue)}
       </div>
     </div>
     <div class="large">
+      <section class="sec" id="grille">
+        <div class="titre"><h2>La grille</h2><span>Touche une émission</span></div>
+        <div class="puces" id="jours" role="group" aria-label="Choisir un jour"></div>
+        <div class="grille" id="grille-jour"></div>
+      </section>
       <section class="sec" id="podcasts">
         <div class="titre"><h2>Podcasts</h2><span id="nb-pods"></span></div>
         <div class="puces" id="puces" role="group" aria-label="Choisir une émission"></div>
@@ -287,7 +326,7 @@ body.b :focus-visible{outline-color:var(--b-blue)}
       </section>
     </div>
   </main>
-  <footer class="pied"><div class="large">Crock Radio · 89.5 FM · Démonstration : les titres, les dates et les horaires sont des exemples.</div></footer>
+  <footer class="pied"><div class="large">Crock Radio · 89.5 FM · Démonstration : les titres, les dates et les textes sont des exemples, la grille est incomplète.</div></footer>
 
   <div class="bas">
     <div class="mini">
@@ -296,6 +335,7 @@ body.b :focus-visible{outline-color:var(--b-blue)}
     </div>
     <nav class="onglets" aria-label="Rubriques">
       <a href="#direct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg>Direct</a>
+      <a href="#grille"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Grille</a>
       <a href="#podcasts"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5"/></svg>Podcasts</a>
       <a href="#actus"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Actus</a>
     </nav>
@@ -315,9 +355,9 @@ body.b :focus-visible{outline-color:var(--b-blue)}
       <div class="tuiles">
         <button type="button" class="tuile fort" data-ecran="podcast"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5"/></svg><div><b>Nouveau podcast</b><span>Un fichier audio, un titre, c'est en ligne</span></div></button>
         <button type="button" class="tuile" data-ecran="actu"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><b>Nouvelle actu</b><span>Un titre, une image, un texte</span></div></button>
-        <button type="button" class="tuile" data-ecran="emissions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9"/></svg><div><b>Les émissions</b><span>Nom, créneau, pochette</span></div></button>
+        <button type="button" class="tuile" data-ecran="emissions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9"/></svg><div><b>Les émissions</b><span>Fiche, photo et créneaux de la grille</span></div></button>
       </div>
-      <p class="note">Concerts, grille et jeux concours marcheraient pareil. Ils ne sont pas dans cette démonstration.</p>
+      <p class="note">Concerts et jeux concours marcheraient pareil. Ils ne sont pas dans cette démonstration.</p>
       <h2>Ce qui est publié</h2>
       <div class="tri" id="tri" role="group" aria-label="Trier">
         <button type="button" data-tri="tout" aria-pressed="true">Tout</button>
@@ -426,16 +466,52 @@ body.b :focus-visible{outline-color:var(--b-blue)}
     <section id="b-emissions" hidden>
       <button type="button" class="retour" data-ecran="accueil">← Retour</button>
       <h1>Les émissions</h1>
-      <p class="chapo">Chaque émission a sa couleur. Elle sert de pochette quand un podcast n'a pas d'image.</p>
+      <p class="chapo">Une fiche par émission. Ses créneaux remplissent la grille du site tout seuls.</p>
+      <button type="button" class="btn" data-ecran="emission" style="margin-bottom:16px">Nouvelle émission</button>
       <div class="ems" id="ems"></div>
-      <h2>Ajouter une émission</h2>
-      <form id="fe" class="etape" novalidate>
-        <label class="champ">Nom<input type="text" id="fe-nom" maxlength="50" autocomplete="off"></label>
-        <label class="champ">Créneau<input type="text" id="fe-creneau" maxlength="50" placeholder="Mardi 20 h" autocomplete="off"></label>
-        <div class="champ">Couleur<div class="teintes" id="fe-teintes"></div></div>
-        <p class="err" id="fe-e" hidden>Il faut un nom.</p>
-        <button type="submit" class="btn">Ajouter</button>
-      </form>
+    </section>
+
+    <section id="b-emission" hidden>
+      <button type="button" class="retour" data-ecran="emissions">← Retour</button>
+      <h1 id="fm-h">Nouvelle émission</h1>
+      <div class="cols">
+        <form id="fm" novalidate>
+          <fieldset class="etape">
+            <legend><i>1</i>La présentation</legend>
+            <label class="champ">Nom de l'émission<input type="text" id="fm-nom" maxlength="50" autocomplete="off"></label>
+            <label class="champ">Accroche (une phrase)<input type="text" id="fm-accroche" maxlength="90" autocomplete="off"></label>
+            <label class="champ">Résumé<textarea id="fm-resume" rows="4" maxlength="800"></textarea></label>
+            <div class="duo">
+              <div><label class="champ">Style<input type="text" id="fm-style" maxlength="40" autocomplete="off"></label><div class="lib" id="fm-lib-style" role="group" aria-label="Styles déjà utilisés"></div></div>
+              <div><label class="champ">Animée par<input type="text" id="fm-anim" maxlength="60" autocomplete="off"></label><div class="lib" id="fm-lib-anim" role="group" aria-label="Animateurs déjà saisis"></div></div>
+            </div>
+            <div class="choix">
+              <label><input type="radio" name="fm-type" value="interne" checked>Émission de la radio</label>
+              <label><input type="radio" name="fm-type" value="externe">Émission venue d'ailleurs</label>
+            </div>
+            <p class="err" id="fm-e" hidden>Il faut un nom.</p>
+          </fieldset>
+          <fieldset class="etape">
+            <legend><i>2</i>La photo</legend>
+            <div class="image">
+              <span id="fm-couv"></span>
+              <div>
+                <label class="btn clair"><input class="cache" type="file" id="fm-img" accept="image/*">Choisir une photo</label>
+                <small id="fm-img-note"></small>
+              </div>
+            </div>
+            <div class="champ" style="margin:14px 0 0">Couleur de l'émission<div class="teintes" id="fm-teintes"></div></div>
+          </fieldset>
+          <fieldset class="etape">
+            <legend><i>3</i>Les créneaux</legend>
+            <p class="auto">La grille du site se remplit toute seule avec ces créneaux. Quand tu changes l'heure de début, l'heure de fin suit.</p>
+            <div id="fm-creneaux"></div>
+            <button type="button" class="btn clair" id="fm-plus">Ajouter un créneau</button>
+          </fieldset>
+          <div class="actions"><button type="submit" class="btn gros">Enregistrer</button></div>
+        </form>
+        <aside class="apercu"><h2>Aperçu sur le site</h2><div class="sombre" id="fm-apercu"></div></aside>
+      </div>
     </section>
 
     <section id="b-ok" hidden>
@@ -462,12 +538,22 @@ function ilYa(j) { var d = new Date(); d.setDate(d.getDate() - j); return iso(d)
 function jour(i) { var d = new Date(i + "T12:00"); return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); }
 function poids(o) { return o > 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(o / 1024)) + " Ko"; }
 
+var EX = "Texte d'exemple. Ici, quelques lignes écrites par l'équipe pour présenter l'émission.";
+// j : 0 = lundi … 6 = dimanche. r : rediffusion. Grille d'exemple, incomplète.
 var emissions = [
-  { id: "b2m", nom: "Back2Mine", code: "B2M", creneau: "Jeudi 21 h", c: 3 },
-  { id: "jc", nom: "Jazz Chorus", code: "JC", creneau: "Mercredi 20 h", c: 1 },
-  { id: "dn", nom: "Les Dépressions Nerveuses", code: "DN", creneau: "Jeudi 22 h", c: 2 },
-  { id: "cs", nom: "Le Crock Show", code: "CS", creneau: "Du lundi au vendredi, 17 h", c: 4 }
+  { id: "b2m", nom: "Back2Mine", code: "B2M", c: 3, style: "Électro-pop", creneaux: [{ j: 3, h: "19:00", f: "20:00" }, { j: 5, h: "16:00", f: "17:00", r: true }] },
+  { id: "jc", nom: "Jazz Chorus", code: "JC", c: 1, style: "Jazz", creneaux: [{ j: 2, h: "20:00", f: "21:00" }] },
+  { id: "dn", nom: "Les Dépressions Nerveuses", code: "DN", c: 2, creneaux: [{ j: 3, h: "20:00", f: "21:00" }] },
+  { id: "cs", nom: "Le Crock Show", code: "CS", c: 4, creneaux: [{ j: 1, h: "17:00", f: "18:00" }, { j: 2, h: "08:00", f: "09:00" }, { j: 2, h: "17:00", f: "18:00" }, { j: 3, h: "07:00", f: "08:00" }] },
+  { id: "le", nom: "Le Local De l'étape", code: "LE", c: 5, creneaux: [{ j: 0, h: "17:00", f: "18:00" }, { j: 1, h: "08:00", f: "09:00" }, { j: 2, h: "18:00", f: "19:00" }, { j: 3, h: "08:00", f: "09:00" }, { j: 3, h: "17:00", f: "18:00" }, { j: 4, h: "08:00", f: "09:00" }] },
+  { id: "nv", nom: "Les Nouveautés De La Semaine", code: "NS", c: 6, creneaux: [{ j: 0, h: "12:00", f: "13:00" }, { j: 1, h: "12:00", f: "13:00" }, { j: 2, h: "12:00", f: "13:00" }, { j: 3, h: "12:30", f: "13:00" }] },
+  { id: "ddd", nom: "Dig Dig Diggers", code: "DDD", c: 2, type: "externe", creneaux: [{ j: 0, h: "16:00", f: "17:00" }, { j: 4, h: "16:00", f: "17:00" }] },
+  { id: "bc", nom: "British Connection", code: "BC", c: 1, creneaux: [{ j: 0, h: "21:00", f: "23:00" }, { j: 1, h: "14:00", f: "16:00" }] },
+  { id: "dr", nom: "Drop", code: "DR", c: 3, creneaux: [{ j: 2, h: "16:00", f: "17:00" }] },
+  { id: "lr", nom: "La Ruche", code: "LR", c: 4, creneaux: [{ j: 0, h: "20:00", f: "21:00" }, { j: 4, h: "15:00", f: "16:00" }] },
+  { id: "sf", nom: "Studio Funk", code: "SF", c: 5, creneaux: [{ j: 1, h: "13:00", f: "14:00" }, { j: 4, h: "21:00", f: "22:00" }] }
 ];
+emissions.forEach(function (e) { e.type = e.type || "interne"; e.style = e.style || ""; e.accroche = e.accroche || ""; e.resume = e.resume || EX; e.anim = e.anim || ""; e.image = e.image || null; });
 var podcasts = [
   { id: 1, em: "b2m", titre: "Travel Light", s: "14", e: "11", date: ilYa(1), duree: 58, texte: "Une heure de sons légers pour finir la semaine.", image: null, etat: "ligne", fichier: { nom: "B2MS14E11_TravelLight.mp3", taille: 83000000 } },
   { id: 2, em: "jc", titre: "Les grands saxophonistes", s: "", e: "", date: ilYa(3), duree: 61, texte: "Un tour d'horizon en dix morceaux.", image: null, etat: "ligne", fichier: { nom: "jazzchorus.mp3", taille: 87000000 } },
@@ -486,12 +572,12 @@ var actus = [
 ];
 var RUBC = { "Concerts": 1, "Jeux": 6, "Culture": 2, "La radio": 3 };
 var num = 100;
-function em(id) { return emissions.filter(function (x) { return x.id === id; })[0] || { nom: "Sans émission", code: "?", c: 1 }; }
+function em(id) { return emissions.filter(function (x) { return x.id === id; })[0] || { nom: "Sans émission", code: "?", c: 1, creneaux: [] }; }
 function parDate(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id; }
 
 function couv(p, extra) {
-  var e = em(p.em);
-  return p.image ? '<span class="couv ' + (extra || "") + '"><img src="' + p.image + '" alt=""></span>'
+  var e = em(p.em), img = p.image || e.image;
+  return img ? '<span class="couv ' + (extra || "") + '"><img src="' + img + '" alt=""></span>'
                  : '<span class="couv c' + e.c + " " + (extra || "") + '" aria-hidden="true">' + esc(e.code) + "</span>";
 }
 function libelle(p) { return (p.s && p.e ? "S" + p.s + " E" + p.e + " · " : "") + jour(p.date) + (p.duree ? " · " + p.duree + " min" : ""); }
@@ -508,12 +594,56 @@ function carteActu(a) {
 
 // ---------- Le site ----------
 var filtre = "tout", toutVoir = false, source = "direct", joue = false;
-var GRILLE = { 17: "Le Crock Show", 20: "Jazz Chorus", 21: "Back2Mine", 22: "Les Dépressions Nerveuses" };
-function enDirect() { return GRILLE[new Date().getHours()] || "La playlist Crock Radio"; }
+var JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+function aujourdhui() { return (new Date().getDay() + 6) % 7; }
+function mn(t) { var p = String(t || "0:0").split(":"); return (+p[0]) * 60 + (+p[1] || 0); }
+function heure(t) { var p = String(t).split(":"); return (+p[0]) + " h" + (+p[1] ? " " + p[1] : ""); }
+function plageTxt(c) { return heure(c.h) + " – " + heure(c.f); }
+function finMn(c) { var f = mn(c.f); return f <= mn(c.h) ? f + 1440 : f; }
+function duJour(j) {
+  var l = [];
+  emissions.forEach(function (e) { (e.creneaux || []).forEach(function (c) { if (+c.j === j && c.h && c.f) l.push({ e: e, c: c }); }); });
+  return l.sort(function (a, b) { return mn(a.c.h) - mn(b.c.h); });
+}
+function maintenant() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function enCours() { var m = maintenant(); return duJour(aujourdhui()).filter(function (x) { return mn(x.c.h) <= m && m < finMn(x.c); })[0] || null; }
+function enDirect() { var x = enCours(); return x ? x.e.nom : "La playlist Crock Radio"; }
+var jourVu = aujourdhui(), ficheEm = null;
+function rendGrille() {
+  $("#jours").innerHTML = JOURS.map(function (n, i) { return '<button type="button" data-j="' + i + '" aria-pressed="' + (i === jourVu) + '">' + (i === aujourdhui() ? "Aujourd'hui" : n) + "</button>"; }).join("");
+  var act = $('#jours [aria-pressed="true"]'); if (act) $("#jours").scrollLeft = act.offsetLeft - $("#jours").offsetLeft - 16;
+  var l = duJour(jourVu), cours = jourVu === aujourdhui() ? enCours() : null;
+  var parts = [["Matin", 0, 720], ["Après-midi", 720, 1080], ["Soir", 1080, 1441]];
+  $("#grille-jour").innerHTML = l.length ? parts.map(function (p) {
+    var s = l.filter(function (x) { var m = mn(x.c.h); return m >= p[1] && m < p[2]; });
+    return "<div><h3>" + p[0] + "</h3>" + (s.length ? s.map(function (x) {
+      var now = cours && cours.e === x.e && cours.c === x.c;
+      return '<button type="button" class="slot' + (now ? " now" : "") + '" data-em="' + x.e.id + '"><time>' + plageTxt(x.c) + "</time><span>" + esc(x.e.nom) + (x.c.r ? ' <i class="re">rediffusion</i>' : "") + "</span>" + (now ? "<em>En ce moment</em>" : "") + "</button>";
+    }).join("") : '<p class="creux">La playlist Crock Radio</p>') + "</div>";
+  }).join("") : '<p class="vide">La playlist Crock Radio toute la journée.</p>';
+}
+function imgEm(e) { return e.image ? '<span class="img"><img src="' + e.image + '" alt=""></span>' : '<span class="img c' + e.c + '" aria-hidden="true">' + esc(e.code) + "</span>"; }
+function diffusion(e, r) {
+  return (e.creneaux || []).filter(function (c) { return !!c.r === r && c.h && c.f; }).sort(function (a, b) { return a.j - b.j || mn(a.h) - mn(b.h); })
+    .map(function (c) { return JOURS[c.j] + " " + plageTxt(c); });
+}
+function montreFicheEm(id) {
+  var e = em(id), d = diffusion(e, false), r = diffusion(e, true);
+  var eps = podcasts.filter(function (p) { return p.em === id && p.etat === "ligne"; }).sort(parDate).slice(0, 4);
+  function fait(k, v) { return v ? "<dt>" + k + "</dt><dd>" + v + "</dd>" : ""; }
+  ficheEm = id;
+  $("#fiche").innerHTML = imgEm(e) + '<div class="c"><small>' + (e.type === "externe" ? "Émission invitée" : "Émission de la radio") + (e.style ? " · " + esc(e.style) : "") +
+    '</small><h3 id="fiche-titre">' + esc(e.nom) + "</h3>" + (e.accroche ? '<p class="acc">' + esc(e.accroche) + "</p>" : "") + (e.resume ? "<p>" + esc(e.resume) + "</p>" : "") +
+    '<dl class="faits">' + fait("Diffusion", esc(d.join(", "))) + fait("Rediffusion", esc(r.join(", "))) + fait("Animée par", esc(e.anim)) + "</dl>" +
+    (eps.length ? '<h4>Derniers épisodes</h4><div class="pods eps">' + eps.map(function (p) { return cartePod(p, joue && source === p.id); }).join("") + "</div>" : "") +
+    '<button type="button" id="fermer">Fermer</button></div>';
+  $("#voile").hidden = false;
+}
 function rendSite() {
-  var h = new Date().getHours();
+  rendGrille();
+  var x = enCours(), m = maintenant(), suite = duJour(aujourdhui()).filter(function (s) { return mn(s.c.h) > m; })[0];
   $("#emission").textContent = enDirect();
-  $("#plage").textContent = h + " h – " + ((h + 1) % 24) + " h";
+  $("#plage").textContent = x ? plageTxt(x.c) : suite ? "À suivre à " + heure(suite.c.h) + " : " + suite.e.nom : "";
   var enLigne = podcasts.filter(function (p) { return p.etat === "ligne"; }).sort(parDate);
   var avec = emissions.filter(function (e) { return enLigne.some(function (p) { return p.em === e.id; }); });
   if (filtre !== "tout" && !avec.some(function (e) { return e.id === filtre; })) filtre = "tout";
@@ -537,19 +667,22 @@ function rendSite() {
 }
 $("#puces").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { filtre = b.dataset.f; toutVoir = false; rendSite(); } });
 $("#voir-tout").addEventListener("click", function () { toutVoir = true; rendSite(); });
-$("#pods").addEventListener("click", function (e) {
+$("#site").addEventListener("click", function (e) {
   var b = e.target.closest("[data-pod]"); if (!b) return;
   var id = +b.dataset.pod; joue = !(joue && source === id); source = id; rendSite();
+  if (ficheEm && !$("#voile").hidden) montreFicheEm(ficheEm);
 });
+$("#jours").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { jourVu = +b.dataset.j; rendGrille(); } });
+$("#grille-jour").addEventListener("click", function (e) { var b = e.target.closest("[data-em]"); if (b) { montreFicheEm(b.dataset.em); $("#fermer").focus(); } });
 $("#jouer-direct").addEventListener("click", function () { joue = !(joue && source === "direct"); source = "direct"; rendSite(); });
 $("#jouer-mini").addEventListener("click", function () { joue = !joue; rendSite(); });
 $("#liste-actus").addEventListener("click", function (e) {
   var b = e.target.closest("[data-actu]"); if (!b) return;
   var a = actus.filter(function (x) { return x.id === +b.dataset.actu; })[0];
   $("#fiche").innerHTML = imgActu(a) + '<div class="c"><small>' + esc(a.rub) + " · " + jour(a.date) + '</small><h3 id="fiche-titre">' + esc(a.titre) + "</h3><p>" + esc(a.texte) + '</p><button type="button" id="fermer">Fermer</button></div>';
-  $("#voile").hidden = false; $("#fermer").focus();
+  ficheEm = null; $("#voile").hidden = false; $("#fermer").focus();
 });
-$("#voile").addEventListener("click", function (e) { if (e.target.id === "voile" || e.target.id === "fermer") $("#voile").hidden = true; });
+$("#voile").addEventListener("click", function (e) { if (e.target.id === "voile" || e.target.id === "fermer") { $("#voile").hidden = true; ficheEm = null; } });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("#voile").hidden = true; });
 
 // ---------- Passer du site au bureau ----------
@@ -568,7 +701,7 @@ function toast(t) { var el = $("#toast"); el.textContent = t; el.hidden = false;
 // ---------- Le bureau : accueil ----------
 var tri = "tout";
 function ecran(n) {
-  ["accueil", "podcast", "actu", "emissions", "ok"].forEach(function (x) { $("#b-" + x).hidden = x !== n; });
+  ["accueil", "podcast", "actu", "emissions", "emission", "ok"].forEach(function (x) { $("#b-" + x).hidden = x !== n; });
   if (n === "accueil") rendBureau();
   if (n === "emissions") rendEmissions();
   window.scrollTo(0, 0);
@@ -607,6 +740,7 @@ document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-ecran]"); if (!b) return;
   if (b.dataset.ecran === "podcast") return ouvrirPodcast(null);
   if (b.dataset.ecran === "actu") return ouvrirActu(null);
+  if (b.dataset.ecran === "emission") return ouvrirEmission(null);
   ecran(b.dataset.ecran);
 });
 
@@ -644,9 +778,9 @@ function reglerQuand(pre, etat, date) {
   $$('input[name="' + pre + '-quand"]').forEach(function (r) { r.addEventListener("change", function () { $("#" + pre + "-tard").hidden = quand(pre + "-quand") !== "tard"; }); });
 });
 function succes(etat, quoi, plus, voir) {
-  $("#ok-h").textContent = etat === "ligne" ? "C'est en ligne" : etat === "programme" ? "C'est programmé" : "Brouillon gardé";
+  $("#ok-h").textContent = etat === "ligne" ? "C'est en ligne" : etat === "programme" ? "C'est programmé" : etat === "enreg" ? "C'est enregistré" : "Brouillon gardé";
   $("#ok-p").textContent = quoi; $("#ok-plus").textContent = plus;
-  $("#ok-voir").hidden = etat !== "ligne"; $("#ok-voir").dataset.cible = voir;
+  $("#ok-voir").hidden = etat !== "ligne" && etat !== "enreg"; $("#ok-voir").dataset.cible = voir;
   ecran("ok");
 }
 $("#ok-voir").addEventListener("click", function () { var c = this.dataset.cible; vue("site"); var el = $("#" + c); if (el) el.scrollIntoView(); });
@@ -770,17 +904,93 @@ $("#fa-brouillon").addEventListener("click", function () { enregActu("brouillon"
 // ---------- Les émissions ----------
 function rendEmissions() {
   $("#ems").innerHTML = emissions.map(function (e) {
-    var n = podcasts.filter(function (p) { return p.em === e.id; }).length;
-    return '<div class="em"><span class="couv c' + e.c + '" aria-hidden="true">' + esc(e.code) + "</span><div><b>" + esc(e.nom) + "</b><small>" + esc(e.creneau || "Créneau à préciser") + " · " + n + (n > 1 ? " podcasts" : " podcast") + "</small></div></div>";
+    var n = podcasts.filter(function (p) { return p.em === e.id; }).length, d = diffusion(e, false);
+    var q = d.length ? d.slice(0, 2).join(", ") + (d.length > 2 ? " et " + (d.length - 2) + (d.length > 3 ? " autres" : " autre") : "") : "Pas encore de créneau";
+    return '<div class="em">' + (e.image ? '<span class="couv"><img src="' + e.image + '" alt=""></span>' : '<span class="couv c' + e.c + '" aria-hidden="true">' + esc(e.code) + "</span>") +
+      '<div class="n"><b>' + esc(e.nom) + "</b><small>" + esc(q) + " · " + n + (n > 1 ? " podcasts" : " podcast") + '</small></div><button type="button" class="petit" data-modif-em="' + e.id + '">Modifier</button></div>';
   }).join("");
-  $("#fe-teintes").innerHTML = [1, 2, 3, 4, 5, 6].map(function (c) { return '<label><input class="cache" type="radio" name="fe-c" value="' + c + '"' + (c === 5 ? " checked" : "") + '><span class="c' + c + '"></span><span class="cache">Couleur ' + c + "</span></label>"; }).join("");
 }
-$("#fe").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var nom = $("#fe-nom").value.trim(); $("#fe-e").hidden = !!nom; if (!nom) return;
-  var code = nom.split(/\s+/).map(function (m) { return m[0]; }).join("").toUpperCase().slice(0, 3);
-  emissions.push({ id: "e" + (++num), nom: nom, code: code, creneau: $("#fe-creneau").value.trim(), c: +quand("fe-c") });
-  $("#fe-nom").value = ""; $("#fe-creneau").value = ""; rendEmissions(); toast("Émission ajoutée. Elle est dans la liste du formulaire podcast.");
+$("#ems").addEventListener("click", function (e) { var b = e.target.closest("[data-modif-em]"); if (b) ouvrirEmission(em(b.dataset.modifEm)); });
+
+// Libellés : ce qui se répète se choisit d'un doigt au lieu d'être retapé. Un nouveau mot saisi est retenu pour la fois d'après.
+var LIB = { style: ["Rock", "Électro-pop", "Jazz", "Funk", "Hip-hop", "Reggae", "Métal", "Chanson", "Infos locales"], anim: ["Camille (exemple)", "Karim (exemple)", "Léa (exemple)"] };
+function rendLib() {
+  ["style", "anim"].forEach(function (k) {
+    var v = $("#fm-" + k).value.trim();
+    $("#fm-lib-" + k).innerHTML = LIB[k].map(function (t) { return '<button type="button" data-lib="' + k + '" aria-pressed="' + (t === v) + '">' + esc(t) + "</button>"; }).join("");
+  });
+}
+function hhmm(m) { m = ((m % 1440) + 1440) % 1440; return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
+var fm = {};
+function ouvrirEmission(e) {
+  fm = e ? { id: e.id, code: e.code, image: e.image, creneaux: e.creneaux.map(function (c) { return { j: c.j, h: c.h, f: c.f, r: !!c.r }; }) }
+         : { id: null, code: "", image: null, creneaux: [{ j: aujourdhui(), h: "20:00", f: "21:00", r: false }] };
+  $("#fm-h").textContent = e ? "Modifier l'émission" : "Nouvelle émission";
+  $("#fm-nom").value = e ? e.nom : ""; $("#fm-accroche").value = e ? e.accroche : ""; $("#fm-resume").value = e ? e.resume : "";
+  $("#fm-style").value = e ? e.style : ""; $("#fm-anim").value = e ? e.anim : "";
+  $$('input[name="fm-type"]').forEach(function (r) { r.checked = r.value === (e ? e.type : "interne"); });
+  $("#fm-teintes").innerHTML = [1, 2, 3, 4, 5, 6].map(function (c) { return '<label><input class="cache" type="radio" name="fm-c" value="' + c + '"' + (c === (e ? e.c : 5) ? " checked" : "") + '><span class="c' + c + '"></span><span class="cache">Couleur ' + c + "</span></label>"; }).join("");
+  $("#fm-img").value = ""; $("#fm-img-note").textContent = fm.image ? "Photo choisie." : "Sans photo, c'est la couleur qui sert de pochette.";
+  $("#fm-e").hidden = true;
+  rendCren(); rendLib(); apercuEm(); ecran("emission");
+}
+function rendCren() {
+  $("#fm-creneaux").innerHTML = fm.creneaux.map(function (c, i) {
+    return '<div class="cren" data-i="' + i + '" data-d="' + (c.h && c.f ? finMn(c) - mn(c.h) : 60) + '"><label class="champ">Jour<select class="cj">' + JOURS.map(function (n, j) { return '<option value="' + j + '"' + (j === +c.j ? " selected" : "") + ">" + n + "</option>"; }).join("") +
+      '</select></label><label class="champ">De<input type="time" class="ch" value="' + esc(c.h) + '"></label><label class="champ">À<input type="time" class="cf" value="' + esc(c.f) + '"></label>' +
+      '<div class="crbas"><label class="coche"><input type="checkbox" class="cr"' + (c.r ? " checked" : "") + '>Rediffusion</label><button type="button" class="petit cx">Retirer</button></div></div>';
+  }).join("") || '<p class="note" style="margin:0 0 12px">Aucun créneau : l\'émission n\'apparaît pas dans la grille.</p>';
+}
+function lireCren() { fm.creneaux = $$("#fm-creneaux .cren").map(function (d) { return { j: +$(".cj", d).value, h: $(".ch", d).value, f: $(".cf", d).value, r: $(".cr", d).checked }; }); }
+function lireEm() {
+  lireCren(); var nom = $("#fm-nom").value.trim();
+  return { id: fm.id, nom: nom, code: fm.code || nom.split(/\s+/).map(function (m) { return m[0] || ""; }).join("").toUpperCase().slice(0, 3), c: +quand("fm-c"), type: quand("fm-type"),
+    style: $("#fm-style").value.trim(), accroche: $("#fm-accroche").value.trim(), resume: $("#fm-resume").value.trim(), anim: $("#fm-anim").value.trim(), image: fm.image, creneaux: fm.creneaux };
+}
+function apercuEm() {
+  var e = lireEm(), nom = e.nom || "Nom de l'émission"; if (e.nom) $("#fm-e").hidden = true;
+  $("#fm-couv").outerHTML = e.image ? '<span id="fm-couv" class="couv large169"><img src="' + e.image + '" alt=""></span>' : '<span id="fm-couv" class="couv large169 c' + e.c + '" aria-hidden="true">' + esc(e.code || "?") + "</span>";
+  var lignes = e.creneaux.filter(function (c) { return c.h && c.f; }).sort(function (a, b) { return a.j - b.j || mn(a.h) - mn(b.h); });
+  $("#fm-apercu").innerHTML = '<div class="minif">' + imgEm({ image: e.image, c: e.c, code: e.code || "?" }) + "<b>" + esc(nom) + "</b>" + (e.accroche ? "<span>" + esc(e.accroche) + "</span>" : "") + "</div>" +
+    lignes.map(function (c) { return '<div class="slot"><time>' + JOURS[c.j].slice(0, 3) + ". " + plageTxt(c) + "</time><span>" + esc(nom) + (c.r ? ' <i class="re">rediffusion</i>' : "") + "</span></div>"; }).join("");
+}
+$("#fm").addEventListener("input", function () { rendLib(); apercuEm(); });
+$("#fm").addEventListener("change", apercuEm);
+$("#fm").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-lib]"); if (!b) return;
+  var champ = $("#fm-" + b.dataset.lib); champ.value = champ.value.trim() === b.textContent ? "" : b.textContent; rendLib(); apercuEm();
+});
+// L'heure de fin suit l'heure de début, en gardant la même durée.
+$("#fm-creneaux").addEventListener("change", function (e) {
+  var d = e.target.closest(".cren"); if (!d) return;
+  var h = $(".ch", d), f = $(".cf", d);
+  if (e.target === h && h.value) f.value = hhmm(mn(h.value) + (+d.dataset.d || 60));
+  else if (e.target === f && h.value && f.value) d.dataset.d = finMn({ h: h.value, f: f.value }) - mn(h.value);
+});
+$("#fm-plus").addEventListener("click", function () {
+  lireCren(); var d = fm.creneaux[fm.creneaux.length - 1];
+  fm.creneaux.push({ j: d ? (d.j + 1) % 7 : aujourdhui(), h: d ? d.h : "20:00", f: d ? d.f : "21:00", r: false }); rendCren(); apercuEm();
+});
+$("#fm-creneaux").addEventListener("click", function (e) {
+  var b = e.target.closest(".cx"); if (!b) return;
+  lireCren(); fm.creneaux.splice(+b.closest(".cren").dataset.i, 1); rendCren(); apercuEm();
+});
+$("#fm-img").addEventListener("change", function () {
+  var f = this.files[0]; if (!f) return;
+  preparerImage(f, 1200, 675, function (d, o) {
+    if (!d) { $("#fm-img-note").textContent = "Cette image n'a pas pu être lue. Essaie avec une photo (JPG ou PNG)."; return; }
+    fm.image = d; $("#fm-img-note").textContent = "Recadrée et allégée toute seule : " + poids(f.size) + " → " + poids(o) + "."; apercuEm();
+  });
+});
+$("#fm").addEventListener("submit", function (ev) {
+  ev.preventDefault(); var e = lireEm(); $("#fm-e").hidden = !!e.nom;
+  if (!e.nom) { $("#fm-e").closest("fieldset").scrollIntoView({ block: "center" }); return; }
+  e.creneaux = e.creneaux.filter(function (c) { return c.h && c.f; });
+  if (e.style && LIB.style.indexOf(e.style) < 0) LIB.style.push(e.style);
+  if (e.anim && LIB.anim.indexOf(e.anim) < 0) LIB.anim.push(e.anim);
+  if (e.id) { var i = emissions.map(function (x) { return x.id; }).indexOf(e.id); emissions[i] = e; } else { e.id = "e" + (++num); emissions.push(e); }
+  if (e.creneaux.length) jourVu = e.creneaux[0].j;
+  succes("enreg", "« " + e.nom + " »", e.creneaux.length ? "La grille du site est déjà à jour, et l'émission est dans la liste du formulaire podcast." : "Elle n'a pas de créneau, donc elle n'apparaît pas dans la grille.", "grille");
 });
 
 rendSite();
